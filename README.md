@@ -141,10 +141,6 @@ The ESP8266 also uses the configured thresholds locally to decide whether to act
 
 ## Hardware Components
 
-<p align="center">
-  <img src="images/image_needed.png" alt="Warehouse Project Hardware Components" width="85%">
-</p>
-
 | Component | Purpose |
 |---|---|
 | ESP8266 NodeMCU | Main microcontroller and Wi-Fi communication. |
