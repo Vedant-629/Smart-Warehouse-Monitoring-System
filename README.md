@@ -7,7 +7,7 @@ An IoT-based warehouse monitoring system that monitors environmental conditions 
 
 <!-- PROJECT BANNER -->
 <p align="center">
-  <img src="images/PCB_3D_1.png" alt="Smart Warehouse Monitoring System Banner" width="100%">
+  <img src="Images/PCB_3D_1.png" alt="Smart Warehouse Monitoring System Banner" width="100%">
 </p>
 
 <p align="center">
