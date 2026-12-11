@@ -339,7 +339,7 @@ The following pin configuration is used in the current ESP8266 firmware:
 | LED | D7 | GPIO13 |
 
 <p align="center">
-  <img src=""Hardware\Wiring_Diagram\Wiring_Diagram.jpeg"" alt="ESP8266 Hardware Wiring Diagram" width="90%">
+  <img src=""Hardware\Wiring_Diagram\Wiring_Diagram.png"" alt="ESP8266 Hardware Wiring Diagram" width="90%">
 </p>
 
 **Important:** The servo motor should use a suitable external power supply rather than drawing its operating power directly from the ESP8266 3.3V pin. Connect the external supply ground and ESP8266 ground together.
