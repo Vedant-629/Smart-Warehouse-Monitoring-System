@@ -2,6 +2,7 @@
 #include <FirebaseESP8266.h>
 #include <DHT.h>
 #include <Servo.h>
+#include "secrets.h"
 
 // === Pin definitions ===
 #define DHTPIN 14       // DHT11 data pin
@@ -10,13 +11,10 @@
 #define SERVO_PIN 12    // Servo control pin
 #define LED_PIN 13      // LED pin (status indicator)
 
-// === WiFi credentials ===
-const char* ssid = "motorola edge 50 pro";
-const char* password = "chilling29";
-
-// === Firebase credentials ===
-#define FIREBASE_HOST "warehouse-cecf3-default-rtdb.asia-southeast1.firebasedatabase.app"
-#define FIREBASE_AUTH "4aFm6dGYIzxDJHDQ3o4uSQZeNtFgFXgpBozRUQee"
+// === Local credentials ===
+// Create secrets.h from secrets.example.h. Keep secrets.h out of version control.
+const char* ssid = WIFI_SSID;
+const char* password = WIFI_PASSWORD;
 
 // === Thresholds (will be updated from Firebase) ===
 float TEMP_THRESHOLD = 15.0;      // Temperature threshold for Bananas
@@ -300,64 +298,3 @@ void loop() {
   digitalWrite(LED_PIN, HIGH);  // Turn LED back on after waking up
   Serial.println("⏰ Woke up from light sleep!");
 }
-
-this is the current code and current data structure in this code make change in the threashold changing part such that if in warehouse/config/shelf1/chnage = true then change the threashold and item value specificaly in this code snippet
-
-void checkAndUpdateItem() {
-  Serial.println("\n--- Checking assigned item ---");
-  
-  // Get the assigned item from Firebase
-  String itemPath = "/Warehouse/Config/Shelf1/item";
-  
-  if (Firebase.getString(fbdo, itemPath)) {
-    String newItem = fbdo.stringData();
-    Serial.print("Assigned item: ");
-    Serial.println(newItem);
-    
-    // Check if item has changed
-    if (newItem != currentItem) {
-      Serial.println("🔄 Item changed! Updating thresholds...");
-      currentItem = newItem;
-      
-      // Fetch new thresholds from Firebase
-      String thresholdPath = "/Warehouse/Config/Shelf1/thresholds";
-      
-      if (Firebase.getJSON(fbdo, thresholdPath)) {
-        FirebaseJson json = fbdo.jsonObject();
-        FirebaseJsonData tempData, humData, gasData;
-        
-        json.get(tempData, "temperature");
-        json.get(humData, "humidity");
-        json.get(gasData, "methane");
-        
-        if (tempData.success) {
-          TEMP_THRESHOLD = tempData.floatValue;
-          Serial.print("  Temperature threshold: ");
-          Serial.println(TEMP_THRESHOLD);
-        }
-        
-        if (humData.success) {
-          HUM_THRESHOLD = humData.floatValue;
-          Serial.print("  Humidity threshold: ");
-          Serial.println(HUM_THRESHOLD);
-        }
-        
-        if (gasData.success) {
-          GAS_THRESHOLD = gasData.floatValue;
-          Serial.print("  Gas threshold: ");
-          Serial.println(GAS_THRESHOLD);
-        }
-        
-        Serial.println("✅ Thresholds updated successfully!");
-      } else {
-        Serial.println("❌ Failed to read thresholds: " + fbdo.errorReason());
-      }
-    } else {
-      Serial.println("✅ Item unchanged, continuing with current thresholds");
-    }
-  } else {
-    Serial.println("❌ Failed to read assigned item: " + fbdo.errorReason());
-  }
-}
-
-dont make any other changes in the code
