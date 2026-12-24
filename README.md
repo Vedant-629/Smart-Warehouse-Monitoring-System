@@ -597,7 +597,7 @@ If you want to contribute:
 
 ## License
 
-This project is available for educational and learning purposes. Add a suitable open-source license, such as MIT, if you want others to reuse and modify the project under those terms.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for permissions and conditions.
 
 ---
 
