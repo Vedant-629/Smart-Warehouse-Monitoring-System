@@ -562,6 +562,33 @@ The project can be extended with the following features:
 
 ---
 
+## Project Structure
+
+```text
+Smart-Warehouse-Monitoring-System/
+├── CAD/
+│   └── pcb edw.step
+├── Documentation/
+│   ├── Communication_Protocol.md
+│   └── System_Architecture.md
+├── Firmware/
+│   └── Node/
+│       ├── Node.ino
+│       └── secrets.example.h
+├── Hardware/
+│   ├── PCB/
+│   ├── Schematic/
+│   └── Wiring_Diagram/
+├── Images/
+├── .gitignore
+├── LICENSE
+└── README.md
+```
+
+The web dashboard source is not included; the repository contains a dashboard screenshot in `Images/Web_Dashboard.jpeg`.
+
+---
+
 ## Documentation
 
 For a deeper understanding of the system, refer to:
