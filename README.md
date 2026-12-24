@@ -1,7 +1,5 @@
-# Smart-Warehouse-Monitoring-System
-An IoT-based warehouse monitoring system using distributed ESP32 and ESP8266 nodes for environmental sensing, gas detection, automated ventilation, and real-time cloud-based monitoring and data management.
-
 # IoT-Based Smart Warehouse Monitoring System
+An ESP8266-based warehouse monitoring prototype for temperature, humidity, and gas-sensor monitoring, Firebase logging, remote threshold configuration, and servo-operated ventilation. The architecture can be extended to multiple shelf nodes.
 
 An IoT-based warehouse monitoring system that monitors environmental conditions such as temperature, humidity, and gas levels using sensors connected to an ESP8266. The collected data is sent to Firebase Realtime Database, where it can be monitored through a web dashboard. The system also controls a servo-operated ventilation flap when environmental readings cross configured thresholds.
 
@@ -90,9 +88,18 @@ The project follows a direct ESP8266-to-Firebase communication architecture.
 
 Each shelf monitoring node connects to the Wi-Fi network and communicates directly with Firebase Realtime Database. A separate master microcontroller is not required in the current architecture.
 
-<p align="center">
-  <img src="images/image_needed.png" alt="Smart Warehouse System Architecture Diagram" width="90%">
-</p>
+The current prototype uses an ESP8266 shelf node that communicates directly with Firebase Realtime Database. The logical architecture is:
+
+```mermaid
+flowchart TD
+  A[DHT11 + MQ-2] --> B[ESP8266 Shelf Node]
+  B -->|Sensor logs| C[Firebase Realtime Database]
+  D[Web Dashboard] -->|Read logs / update thresholds| C
+  C -->|Configuration polling| B
+  B --> E[Servo-operated Ventilation Flap]
+```
+
+The repository currently contains the firmware for one fixed `Shelf1` node. Multi-shelf deployment is an intended extension, not a claim that multiple live nodes are already implemented.
 
 ### Architecture Components
 
@@ -176,7 +183,7 @@ The ESP8266 also uses the configured thresholds locally to decide whether to act
 | HTML | Website structure. |
 | CSS | Website styling. |
 | JavaScript | Website functionality and Firebase integration. |
-| Firebase Hosting | Hosting the web dashboard. |
+| Firebase Hosting | Hosting the web dashboard (dashboard source is not included in this repository). |
 | Git and GitHub | Version control and project documentation. |
 
 ---
@@ -338,9 +345,7 @@ The following pin configuration is used in the current ESP8266 firmware:
 | Servo Signal | D6 | GPIO12 |
 | LED | D7 | GPIO13 |
 
-<p align="center">
-  <img src=""Hardware\Wiring_Diagram\Wiring_Diagram.png"" alt="ESP8266 Hardware Wiring Diagram" width="90%">
-</p>
+![ESP8266 hardware wiring diagram](Hardware/Wiring_Diagram/Wiring_Diagram.png)
 
 **Important:** The servo motor should use a suitable external power supply rather than drawing its operating power directly from the ESP8266 3.3V pin. Connect the external supply ground and ESP8266 ground together.
 
@@ -350,38 +355,32 @@ Check your particular ESP8266 board and MQ-2 module voltage requirements before 
 
 ## Project Screenshots
 
-The following section is reserved for actual hardware and website screenshots.
+### Prototype
 
-### 1. Hardware Setup
+![Warehouse monitoring prototype](Images/Prototype.jpeg)
 
-<p align="center">
-  <img src="images/image_needed.png" alt="Complete Hardware Setup" width="85%">
-</p>
+### PCB design and fabricated board
 
-### 2. Sensor Readings
+![PCB 3D render](Images/PCB_3D_1.png)
 
-<p align="center">
-  <img src="images/image_needed.png" alt="Sensor Readings" width="85%">
-</p>
+![Fabricated PCB](Hardware/PCB/PCB.jpeg)
 
-### 3. Website Dashboard
+### Schematic and wiring
 
-<p align="center">
-  <img src="images/image_needed.png" alt="Warehouse Website Dashboard" width="90%">
-</p>
+![Hardware schematic](Hardware/Schematic/Schematic.jpeg)
 
-### 4. Firebase Realtime Database
+![ESP8266 wiring diagram](Hardware/Wiring_Diagram/Wiring_Diagram.jpeg)
 
-<p align="center">
-  <img src="images/image_needed.png" alt="Firebase Database Structure" width="90%">
-</p>
+### Web dashboard
 
-### 5. Automatic Ventilation Mechanism
+![Warehouse web dashboard](Images/Web_Dashboard.jpeg)
 
-<p align="center">
-  <img src="images/image_needed.png" alt="Servo Controlled Ventilation Mechanism" width="85%">
-</p>
+### Etched PCB
 
+![Etched PCB](Images/Etched_PCB.jpeg)
+
+The repository does not currently include a Firebase console screenshot or a separate sensor-readings screenshot.
+  
 ---
 
 ## Installation and Setup
@@ -403,7 +402,7 @@ Install or prepare:
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Warehouse-Monitoring-System.git
+git clone https://github.com/Vedant-629/Smart-Warehouse-Monitoring-System.git
 ```
 
 Navigate into the project:
@@ -424,19 +423,23 @@ cd Warehouse-Monitoring-System
 
 ### Step 3: Configure ESP8266 Firmware
 
-Open the firmware folder in Arduino IDE.
+Open `Firmware/Node/Node.ino` in Arduino IDE.
 
-Add your Wi-Fi and Firebase credentials in a local secrets configuration file.
+1. Copy `Firmware/Node/secrets.example.h` to `Firmware/Node/secrets.h`.
+2. Enter your local Wi-Fi and Firebase values in `secrets.h`.
+3. Keep `secrets.h` private. It is excluded by the repository's `.gitignore`.
+4. Never commit real Wi-Fi passwords, Firebase tokens, or other credentials.
 
-Example:
+The local file uses these definitions:
 
 ```cpp
-#define WIFI_SSID "YOUR_WIFI_NAME"
+#define WIFI_SSID "YOUR_WIFI_SSID"
 #define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
-
-#define FIREBASE_HOST "YOUR_DATABASE_URL"
-#define FIREBASE_AUTH "YOUR_FIREBASE_CREDENTIAL"
+#define FIREBASE_HOST "YOUR_FIREBASE_DATABASE_HOST"
+#define FIREBASE_AUTH "YOUR_FIREBASE_AUTH_TOKEN"
 ```
+
+The example file is a template only; replace all placeholders before compiling.
 
 Use the authentication method supported by your firmware and Firebase library version. Do not upload real credentials to GitHub.
 
@@ -508,7 +511,7 @@ The website updates the Firebase configuration. The ESP8266 checks the `Change` 
 
 ## Current Implementation
 
-The current working implementation focuses on **Shelf1**.
+The checked-in firmware implements **one ESP8266 node assigned to Shelf1**. The web dashboard is represented by a screenshot; its source code is not included in this repository.
 
 | Functionality | Current Status |
 |---|---|
@@ -563,8 +566,8 @@ The project can be extended with the following features:
 
 For a deeper understanding of the system, refer to:
 
-- [System Architecture](docs/System_Architecture.md) — Explains the hardware, software layers, system components, and overall architecture.
-- [Communication Protocol](docs/Communication_Protocol.md) — Explains communication between ESP8266, Firebase, and the website.
+- [System Architecture](Documentation/System_Architecture.md) — Explains the hardware, software layers, system components, and overall architecture.
+- [Communication Protocol](Documentation/Communication_Protocol.md) — Explains communication between ESP8266, Firebase, and the website.
 
 ---
 
